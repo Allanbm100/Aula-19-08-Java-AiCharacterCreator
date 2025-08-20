@@ -1,0 +1,10 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    container_name: postgres_x
+    environment:
+      - 'POSTGRES_DB=aiCharacterCreatorApplication'
+      - 'POSTGRES_PASSWORD=aiCharacterCreatorApplication'
+      - 'POSTGRES_USER=aiCharacterCreatorApplication'
+    ports:
+      - '5432:5432'

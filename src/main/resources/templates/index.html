@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+
+    <meta charset="UTF-8">
+    <title>AI Character Creator</title>
+</head>
+<body>
+
+<nav class="navbar bg-base-300 shadow-sm">
+    <div class="flex-1">
+        <a class="btn btn-ghost text-xl">AI Character Creator</a>
+    </div>
+    <div class="flex-none">
+        <ul class="menu menu-horizontal px-1">
+            <li>
+                <details>
+                    <summary>🌍</summary>
+                    <ul class="bg-base-100 rounded-t-none p-2">
+                        <li><a href="?lang=pt_BR">🇧🇷</a></li>
+                        <li><a href="?lang=en_US">🏴󠁧󠁢󠁥󠁮󠁧󠁿</a></li>
+                        <li><a href="?lang=es">🏴teste󠁢󠁥󠁮󠁧󠁿</a></li>
+
+                    </ul>
+                </details>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<a href="/characters/new" class="btn btn-primary m-4" th:text="#{character.new}"></a>
+
+<div th:if="${message}" role="alert" class="alert alert-success alert-soft m-4">
+    <span th:text="${message}"></span>
+</div>
+
+<main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 place-items-center">
+    <div th:each="character : ${characters}" class="card w-96 bg-base-300 card-md shadow-sm">
+        <div class="badge badge-accent m-4" th:text="${character.species}"></div>
+        <div class="badge badge-accent m-4" th:text="${character.creationDate}"></div>
+
+
+        <div class="card-body items-center">
+            <h2 class="card-title" th:text="${character.name}"></h2>
+            <p th:text="${character.specialAbility}"></p>
+            <div
+                    class="radial-progress text-primary"
+                    th:style="${'--value:' + character.startingLevel}"
+                    aria-valuenow="70"
+                    role="progressbar"
+                    th:text="${character.startingLevel}">
+            </div>
+        </div>
+
+        <div class="justify-end card-actions m-4">
+            <button class="btn btn-primary btn-soft" th:text="#{delete}"></button>
+        </div>
+    </div>
+</main>
+</body>
+</html>
